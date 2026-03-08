@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  lung-cancer-detection:
+    build: .
+    container_name: lung_cancer_cnn
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./notebooks:/app/notebooks
+    environment:
+      - PYTHONUNBUFFERED=1
+    stdin_open: true
+    tty: true
+    command: /bin/bash
